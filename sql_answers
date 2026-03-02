@@ -1,268 +1,731 @@
 
-SELECT * From customers;
+1-- Basic SELECT (20 Questions)
+-- 1. Select all Customers who are NOT from the 'UK'.
 
-SELECT customername from customers;
+SELECT *
+FROM CUSTOMERS
+WHERE COUNTRY != 'UK';
+
+-- 2.Select all columns from the Customers table.
+
+   Select * from customers;
+
+-- 3.Select only the CustomerName column from Customers.
+
+ SELECT customername from customers;
+
+-- 4.Select distinct Country from the Customers table.
+
 SELECT  DISTINCT COUNTRY FROM CUSTOMERS;
+
+-- 5.Select the City column from the Customers table.
+
 SELECT CITY FROM CUSTOMERS;
+
+-- 6.Select all Products where the Price is greater than 50.
+
 SELECT PRODUCTNAME
 FROM PRODUCTS
 WHERE PRICE > 50;
+
+-- 7.Select all Orders where the OrderID is exactly 10248.
+
 SELECT *FROM ORDERS  
 WHERE ORDERID=10248;
+
+-- 8.Select all Customers who live in 'Germany'.
+
 SELECT * FROM CUSTOMERS WHERE COUNTRY='GERMANY';
+-- 9.Select all Employees who were hired after the year 1993.
+
 SELECT *
 FROM EMPLOYEES WHERE BIRTHDATE > '1993-12-31';
+
+-- 10.Select all Products where the CategoryID is 1.
+
 SELECT * FROM PRODUCTS WHERE CATEGORYID=1;
+
+-- 11.Select the top 5 Customers.
+
 SELECT TOP 5 *
 FROM CUSTOMERS;
+
+-- 12.Select the first 10 Products.
+
 SELECT TOP 10 *
 FROM PRODUCTS;
+
+-- 13.Select unique Cities from the Customers table.
+
 SELECT DISTINCT CITY
 FROM CUSTOMERS;
+
+-- 14.Select all Orders where the ShipName is 'United Packages'.
+
 SELECT TOP 5 * FROM Shippers;
+
 SELECT *
 FROM Orders o
 JOIN Shippers s ON o.ShipperID = s.ShipperID
 WHERE s.ShipperName = 'UNITED PACKAGES';
+
+-- 15.Select all Customers whose CustomerID starts with the letter 'A'.
+
 SELECT *
 FROM Customers
 WHERE CustomerID LIKE 'A%';
+
+-- 16.Select all Products with a price between 10 and 20.
+
 SELECT *
 FROM Products
 WHERE Price BETWEEN 10 AND 30
-ORDER BY Price ASC;5
+ORDER BY Price ASC;
+
+-- 17.Select all Orders where the OrderDate is NULL.
+
 SELECT *
 FROM orders
 WHERE orderdate is null;
+
+-- 18.Select all Employees whose LastName is 'Davolio'.
+
 SELECT *
 FROM Customers
 WHERE ContactName LIKE '%Davolio';
+
+-- 19.Select all Products that are NOT in category 2.
+
 SELECT *
 FROM PRODUCTS
 WHERE CATEGORYID != 2;
+
+-- 20.Select all Customers living in either 'Germany' or 'France'
+
 SELECT *
 FROM CUSTOMERS
 WHERE COUNTRY IN ('Germany', 'France');
-SELECT *
-FROM CUSTOMERS
-WHERE COUNTRY != 'UK';
+
+2. WHERE + Operators (20 Questions)
+-- 1.Use LIKE to find all Customers whose names start with 'B'.
+
 SELECT *
 FROM CUSTOMERS
 WHERE CUSTOMERNAME LIKE 'B%';
+
+-- 2.Find all Customers whose names end with the letter 's'.
+
 SELECT *
 FROM CUSTOMERS
 WHERE CUSTOMERNAME LIKE '%on%';
+
+-- 3.Find all Customers whose names contain the string 'on'.
+
 SELECT *
 FROM CUSTOMERS
 WHERE COUNTRY IN ('Germany', 'France', 'UK');
+
+-- 4.Use IN to select customers from multiple countries (e.g., 'Germany', 'France', 'UK').
+
 SELECT *
 FROM PRODUCTS
 WHERE PRICE BETWEEN 20 AND 50;
 
+-- 5.Use BETWEEN to find products within a specific price range.
+
 SELECT *
 FROM PRODUCTS
 WHERE PRICE NOT BETWEEN 20 AND 50;
+
+-- 6.Use NOT BETWEEN to find products outside a specific price range.
+
 SELECT *
 FROM CUSTOMERS
 WHERE COUNTRY = 'Germany'
 AND CITY = 'Berlin';
-SELECT *
+
+-- 7.Use the AND operator to combine two conditions.
+-- 8.Use the OR operator to combine two conditions.
+-- 9.Use the NOT operator to exclude a condition.
+-- 10.Use IS NULL to find records with missing values.
+-- 11.Use IS NOT NULL to find records that have values.
+-- 12.Use the >= (Greater than or equal to) operator to filter data.
+-- 13.Use the <> (Not equal) operator to filter data.
+-- 14.Find all Orders placed between two specific dates.
+-- 15.Find all Products where the price is > 100 AND CategoryID is 2.
+-- 16.Find all Customers from 'London' OR 'Paris'.
+-- 17.Find all Employees who are NOT from the 'USA'.
+-- 18.Find all Orders shipped after a specific date.
+-- 19.Find all Products where the price is NOT between 20 and 50.
+-- 20.Combine LIKE and AND in a single query to filter specific names and locations.
+
+7.SELECT *
 FROM CUSTOMERS
 WHERE CITY = 'London'
 OR CITY = 'Paris';
-SELECT *
+
+8. SELECT *
 FROM CUSTOMERS
 WHERE NOT COUNTRY = 'USA';
-SELECT *
+
+9. SELECT *
 FROM CUSTOMERS
 WHERE PHONE IS NULL;
-SELECT *
+
+10. SELECT *
 FROM CUSTOMERS
 WHERE PHONE IS NOT NULL;
-SELECT *
+
+11. SELECT *
 FROM PRODUCTS
 WHERE PRICE >= 100;
-SELECT *
+
+12. SELECT *
 FROM PRODUCTS
 WHERE CATEGORY_ID <> 3;
-SELECT *
+
+13. SELECT *
 FROM ORDERS
 WHERE ORDER_DATE BETWEEN '2023-01-01' AND '2023-12-31';
-SELECT *
+
+14. SELECT *
 FROM PRODUCTS
 WHERE PRICE > 100
 AND CATEGORY_ID = 2;
-SELECT *
+
+15. SELECT *
 FROM PRODUCTS
 WHERE PRICE > 100
 AND CATEGORY_ID = 2;
-SELECT *
+
+16. SELECT *
 FROM CUSTOMERS
 WHERE CITY = 'London'
 OR CITY = 'Paris';
-SELECT *
+
+17. SELECT *
 FROM EMPLOYEES
 WHERE COUNTRY <> 'USA';
-SELECT *
+
+18. SELECT *
 FROM ORDERS
 WHERE SHIPPED_DATE > '2023-06-01';
-SELECT *
+
+
+19. SELECT *
 FROM PRODUCTS
 WHERE PRICE NOT BETWEEN 20 AND 50;
-SELECT *
+
+20. SELECT *
 FROM CUSTOMERS
 WHERE CUSTOMER_NAME LIKE 'A%'
 AND CITY = 'London';
+
+-- Order all Customers by Country alphabetically.
 SELECT *
 FROM CUSTOMERS
 ORDER BY COUNTRY ASC;
+
+-- Order all Products by Price in descending order (DESC).
 SELECT *
 FROM PRODUCTS
 ORDER BY PRICE DESC;
+
+-- Order a table result by multiple columns (e.g., Country then City
 SELECT *
 FROM CUSTOMERS
 ORDER BY COUNTRY ASC, CITY ASC;
+
+-- Order all Employees by their BirthDate.
 SELECT *
 FROM EMPLOYEES
 ORDER BY BIRTHDATE ASC;
+
+-- Order all Orders by OrderDate in descending order
 SELECT *
 FROM ORDERS
 ORDER BY ORDER_DATE DESC;
+
+-- Retrieve the top 3 most expensive products.
+
 SELECT top 5 *
 FROM PRODUCTS
 ORDER BY PRICE DESC;
+
+-- Retrieve the 5 cheapest products.
 SELECT TOP 5 *
 FROM PRODUCTS
 ORDER BY PRICE ASC;
+-- Order Customers by City in ascending order (ASC).
+
 SELECT *
 FROM CUSTOMERS
 ORDER BY CITY ASC;
+-- Sort a list of Suppliers by Country, and then by City within each country.
 SELECT *
 FROM SUPPLIERS
 ORDER BY COUNTRY ASC, CITY ASC;
+-- Order a result-set by the length of a string column (e.g., length of CustomerName).
 SELECT *
 FROM CUSTOMERS
 ORDER BY LEN(CUSTOMER_NAME);
-# 1.Count total number of records in Customers table
+
+ GROUP BY + Aggregates (20 Questions)
+
+-- # 1.Count total number of records in Customers table
 
 SELECT COUNT(*) AS Total_Customers
 FROM CUSTOMERS;
 
-# 2.Count number of Customers per country
+-- # 2.Count number of Customers per country
 
 SELECT COUNTRY, COUNT(*) AS Total_Customers
 FROM CUSTOMERS
 GROUP BY COUNTRY;
 
-# Count total number of Orders placed by each customer
+-- # Count total number of Orders placed by each customer
 
 SELECT CUSTOMER_ID, COUNT(*) AS Total_Orders
 FROM ORDERS
 GROUP BY CUSTOMER_ID;
 
- # Find average price of all products
+--  # Find average price of all products
 
 SELECT AVG(PRICE) AS Average_Price
 FROM PRODUCTS;
 
-# Find maximum price in Products table
+-- # Find maximum price in Products table
 
 SELECT MAX(PRICE) AS Maximum_Price
 FROM PRODUCTS;
 
-# Find minimum price in Products table
+-- # Find minimum price in Products table
 
 SELECT MIN(PRICE) AS Minimum_Price
 FROM PRODUCTS;
 
-# Find sum of all quantities in OrderDetails table
+-- # Find sum of all quantities in OrderDetails table
 
 SELECT SUM(QUANTITY) AS Total_Quantity
 FROM ORDERDETAILS;
 
-Group products by CategoryID and show count
+-- #Group products by CategoryID and show count
 
 SELECT CATEGORY_ID, COUNT(*) AS Total_Products
 FROM PRODUCTS
 GROUP BY CATEGORY_ID;
 
-Group customers by Country and show count
+-- # Group customers by Country and show count
 
 SELECT COUNTRY, COUNT(*) AS Total_Customers
 FROM CUSTOMERS
 GROUP BY COUNTRY;
 
-Group customers by City and show count
+-- Group customers by City and show count
 
 SELECT CITY, COUNT(*) AS Total_Customers
 FROM CUSTOMERS
 GROUP BY CITY;
 
-Find total number of orders placed per year
-(MySQL / SQL Server)
-
-SELECT YEAR(ORDER_DATE) AS Order_Year, COUNT(*) AS Total_Orders
-FROM ORDERS
-GROUP BY YEAR(ORDER_DATE);
-
-(PostgreSQL)
+-- Find total number of orders placed per year
 
 SELECT EXTRACT(YEAR FROM ORDER_DATE) AS Order_Year, COUNT(*) AS Total_Orders
 FROM ORDERS
 GROUP BY EXTRACT(YEAR FROM ORDER_DATE);
 
-Find total sales amount per product
+-- Find total sales amount per product
 
 SELECT PRODUCT_ID, SUM(QUANTITY * PRICE) AS Total_Sales
 FROM ORDERDETAILS
 GROUP BY PRODUCT_ID;
 
-Find total sales amount per customer
+-- Find total sales amount per customer
 
 SELECT O.CUSTOMER_ID, SUM(OD.QUANTITY * OD.PRICE) AS Total_Sales
 FROM ORDERS O
 JOIN ORDERDETAILS OD ON O.ORDER_ID = OD.ORDER_ID
 GROUP BY O.CUSTOMER_ID;
 
-Find average salary of employees
+-- Find average salary of employees
 
 SELECT AVG(SALARY) AS Average_Salary
 FROM EMPLOYEES;
 
-Find maximum salary among employees
+-- Find maximum salary among employees
 
 SELECT MAX(SALARY) AS Maximum_Salary
 FROM EMPLOYEES;
 
-Count number of employees in each city
+-- Count number of employees in each city
 
 SELECT CITY, COUNT(*) AS Total_Employees
 FROM EMPLOYEES
 GROUP BY CITY;
 
-List customers who placed more than 5 orders
+-- List customers who placed more than 5 orders
 
 SELECT CUSTOMER_ID, COUNT(*) AS Total_Orders
 FROM ORDERS
 GROUP BY CUSTOMER_ID
 HAVING COUNT(*) > 5;
 
-Use HAVING with COUNT
+-- Use HAVING with COUNT
 
 SELECT COUNTRY, COUNT(*) AS Total_Customers
 FROM CUSTOMERS
 GROUP BY COUNTRY
 HAVING COUNT(*) > 10;
 
-Use HAVING with SUM
+-- Use HAVING with SUM
 
 SELECT PRODUCT_ID, SUM(QUANTITY) AS Total_Quantity
 FROM ORDERDETAILS
 GROUP BY PRODUCT_ID
 HAVING SUM(QUANTITY) > 100;
 
-GROUP BY multiple columns (Category and Supplier)
+-- GROUP BY multiple columns (Category and Supplier)
 
 SELECT CATEGORY_ID, SUPPLIER_ID, COUNT(*) AS Total_Products
 FROM PRODUCTS
 GROUP BY CATEGORY_ID, SUPPLIER_ID;
+
+-- JOINS (60 Questions)
+-- INNER JOIN (15 Questions)
+1.Join Customers and Orders to show which customer placed which order.
+2.Join Orders and OrderDetails to see item details for each order.
+3.Join Products and Categories to see which product belongs to which category.
+4.Join Orders, Customers, and Employees to see a full order report.
+5.Join Products and Suppliers to see who supplies which product.
+6.Retrieve CustomerName along with their corresponding OrderID.
+7.Retrieve ProductName along with the quantity sold in an order.
+8.List all Orders along with the name of the Employee who handled them.
+9.List all Orders along with the Shipper name.
+10.List all Products with their full category names.
+11.Show the number of orders per customer using a Join and Group By.
+12.Show total sales per product by joining Products and OrderDetails.
+13.List all Employees along with the total number of orders they have processed.
+14.Show OrderID along with the price of each product in that order.
+15.Calculate the total amount for each order by joining tables.
+
+SELECT C.CUSTOMER_NAME, O.ORDER_ID
+FROM CUSTOMERS C
+INNER JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID;
+
+SELECT O.ORDER_ID, OD.PRODUCT_ID, OD.QUANTITY
+FROM ORDERS O
+INNER JOIN ORDERDETAILS OD ON O.ORDER_ID = OD.ORDER_ID;
+
+SELECT P.PRODUCT_NAME, C.CATEGORY_NAME
+FROM PRODUCTS P
+INNER JOIN CATEGORIES C ON P.CATEGORY_ID = C.CATEGORY_ID;
+
+SELECT O.ORDER_ID, C.CUSTOMER_NAME, E.EMPLOYEE_NAME
+FROM ORDERS O
+INNER JOIN CUSTOMERS C ON O.CUSTOMER_ID = C.CUSTOMER_ID
+INNER JOIN EMPLOYEES E ON O.EMPLOYEE_ID = E.EMPLOYEE_ID;
+
+SELECT P.PRODUCT_NAME, S.SUPPLIER_NAME
+FROM PRODUCTS P
+INNER JOIN SUPPLIERS S ON P.SUPPLIER_ID = S.SUPPLIER_ID;
+
+SELECT C.CUSTOMER_NAME, O.ORDER_ID
+FROM CUSTOMERS C
+JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID;
+
+SELECT P.PRODUCT_NAME, OD.QUANTITY
+FROM PRODUCTS P
+JOIN ORDERDETAILS OD ON P.PRODUCT_ID = OD.PRODUCT_ID;
+
+SELECT O.ORDER_ID, E.EMPLOYEE_NAME
+FROM ORDERS O
+JOIN EMPLOYEES E ON O.EMPLOYEE_ID = E.EMPLOYEE_ID;
+
+SELECT O.ORDER_ID, S.SHIPPER_NAME
+FROM ORDERS O
+JOIN SHIPPERS S ON O.SHIPPER_ID = S.SHIPPER_ID;
+
+SELECT P.PRODUCT_NAME, C.CATEGORY_NAME
+FROM PRODUCTS P
+JOIN CATEGORIES C ON P.CATEGORY_ID = C.CATEGORY_ID;
+
+SELECT C.CUSTOMER_NAME, COUNT(O.ORDER_ID) AS TOTAL_ORDERS
+FROM CUSTOMERS C
+JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID
+GROUP BY C.CUSTOMER_NAME;
+
+SELECT P.PRODUCT_NAME, SUM(OD.QUANTITY * OD.PRICE) AS TOTAL_SALES
+FROM PRODUCTS P
+JOIN ORDERDETAILS OD ON P.PRODUCT_ID = OD.PRODUCT_ID
+GROUP BY P.PRODUCT_NAME;
+
+SELECT E.EMPLOYEE_NAME, COUNT(O.ORDER_ID) AS TOTAL_ORDERS
+FROM EMPLOYEES E
+JOIN ORDERS O ON E.EMPLOYEE_ID = O.EMPLOYEE_ID
+GROUP BY E.EMPLOYEE_NAME;
+
+SELECT O.ORDER_ID, P.PRICE
+FROM ORDERDETAILS OD
+JOIN PRODUCTS P ON OD.PRODUCT_ID = P.PRODUCT_ID
+JOIN ORDERS O ON OD.ORDER_ID = O.ORDER_ID;
+
+SELECT O.ORDER_ID, SUM(OD.QUANTITY * OD.PRICE) AS TOTAL_AMOUNT
+FROM ORDERS O
+JOIN ORDERDETAILS OD ON O.ORDER_ID = OD.ORDER_ID
+GROUP BY O.ORDER_ID;
+
+
+-- LEFT JOIN (10 Questions)
+1.Show all Customers and their orders (even if they havent placed any).
+2.Identify Customers who have placed zero orders.
+3.Show all Products and their order details (even if never ordered).
+4.Find Products that have never been ordered.
+5.List all Employees and the orders they handled (include employees with no orders).
+6.Show all Categories and the products within them.
+7.Identify Categories that currently have no products linked to them.
+8.List all Suppliers and the products they supply (include suppliers with no products).
+9.Find Suppliers who do not supply any products.
+10.Show all Customers with their total order count (even if count is zero).
+
+🔹 LEFT JOIN (10)
+SELECT C.CUSTOMER_NAME, O.ORDER_ID
+FROM CUSTOMERS C
+LEFT JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID;
+
+SELECT C.CUSTOMER_NAME
+FROM CUSTOMERS C
+LEFT JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID
+WHERE O.ORDER_ID IS NULL;
+
+SELECT P.PRODUCT_NAME, OD.ORDER_ID
+FROM PRODUCTS P
+LEFT JOIN ORDERDETAILS OD ON P.PRODUCT_ID = OD.PRODUCT_ID;
+
+SELECT P.PRODUCT_NAME
+FROM PRODUCTS P
+LEFT JOIN ORDERDETAILS OD ON P.PRODUCT_ID = OD.PRODUCT_ID
+WHERE OD.ORDER_ID IS NULL;
+
+SELECT E.EMPLOYEE_NAME, O.ORDER_ID
+FROM EMPLOYEES E
+LEFT JOIN ORDERS O ON E.EMPLOYEE_ID = O.EMPLOYEE_ID;
+
+SELECT C.CATEGORY_NAME, P.PRODUCT_NAME
+FROM CATEGORIES C
+LEFT JOIN PRODUCTS P ON C.CATEGORY_ID = P.CATEGORY_ID;
+
+SELECT C.CATEGORY_NAME
+FROM CATEGORIES C
+LEFT JOIN PRODUCTS P ON C.CATEGORY_ID = P.CATEGORY_ID
+WHERE P.PRODUCT_ID IS NULL;
+
+SELECT S.SUPPLIER_NAME, P.PRODUCT_NAME
+FROM SUPPLIERS S
+LEFT JOIN PRODUCTS P ON S.SUPPLIER_ID = P.SUPPLIER_ID;
+
+SELECT S.SUPPLIER_NAME
+FROM SUPPLIERS S
+LEFT JOIN PRODUCTS P ON S.SUPPLIER_ID = P.SUPPLIER_ID
+WHERE P.PRODUCT_ID IS NULL;
+
+SELECT C.CUSTOMER_NAME, COUNT(O.ORDER_ID) AS TOTAL_ORDERS
+FROM CUSTOMERS C
+LEFT JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID
+GROUP BY C.CUSTOMER_NAME;
+
+
+RIGHT JOIN (10 Questions)
+
+1.Show all Orders and their customers (include orders with no valid customer).
+2.Show all Categories and their products (include categories with no products).
+3.Show all Products and their order details (from the perspective of order details).
+4.Show all Employees and the orders they processed (from the perspective of orders).
+5.Show all Suppliers and their products (from the perspective of products).
+6.List all Categories and the products associated with them.
+7.List all Shippers and the orders they have shipped.
+8.List all Orders and the Employees who handled them (perspective of orders).
+9.List all Shippers and all the Orders they have handled.
+10.Show all Orders and the corresponding Customers.
+
+
+-- 🔹 RIGHT JOIN (10)
+SELECT O.ORDER_ID, C.CUSTOMER_NAME
+FROM CUSTOMERS C
+RIGHT JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID;
+
+SELECT C.CATEGORY_NAME, P.PRODUCT_NAME
+FROM PRODUCTS P
+RIGHT JOIN CATEGORIES C ON P.CATEGORY_ID = C.CATEGORY_ID;
+
+SELECT OD.ORDER_ID, P.PRODUCT_NAME
+FROM PRODUCTS P
+RIGHT JOIN ORDERDETAILS OD ON P.PRODUCT_ID = OD.PRODUCT_ID;
+
+SELECT E.EMPLOYEE_NAME, O.ORDER_ID
+FROM EMPLOYEES E
+RIGHT JOIN ORDERS O ON E.EMPLOYEE_ID = O.EMPLOYEE_ID;
+
+
+SELECT S.SUPPLIER_NAME, P.PRODUCT_NAME
+FROM SUPPLIERS S
+RIGHT JOIN PRODUCTS P ON S.SUPPLIER_ID = P.SUPPLIER_ID;
+
+SELECT C.CATEGORY_NAME, P.PRODUCT_NAME
+FROM PRODUCTS P
+RIGHT JOIN CATEGORIES C ON P.CATEGORY_ID = C.CATEGORY_ID;
+
+SELECT S.SHIPPER_NAME, O.ORDER_ID
+FROM ORDERS O
+RIGHT JOIN SHIPPERS S ON O.SHIPPER_ID = S.SHIPPER_ID;
+
+SELECT O.ORDER_ID, E.EMPLOYEE_NAME
+FROM EMPLOYEES E
+RIGHT JOIN ORDERS O ON E.EMPLOYEE_ID = O.EMPLOYEE_ID;
+
+SELECT S.SHIPPER_NAME, O.ORDER_ID
+FROM ORDERS O
+RIGHT JOIN SHIPPERS S ON O.SHIPPER_ID = S.SHIPPER_ID;
+
+SELECT O.ORDER_ID, C.CUSTOMER_NAME
+FROM CUSTOMERS C
+RIGHT JOIN ORDERS O ON C.CUSTOMER_ID = O.CUSTOMER_ID;
+
+
+-- CROSS JOIN (10 Questions)
+1.Combine every Customer with every Product.
+2.Create a combination of all Employees and all Shippers.
+3.Generate all possible combinations of Categories and Suppliers.
+4.Match every Customer with every Employee.
+5.Match every Product with every Employee.
+6.Generate combinations of all Orders and all Shippers.
+7.Combine all Categories with all Customers.
+8.Combine all Suppliers with all Employees.
+9.Create combinations of all Countries and all Products.
+10.Create combinations of all Cities and all Employees.
+
+-- CROSS JOIN (10)
+SELECT C.CUSTOMER_NAME, P.PRODUCT_NAME
+FROM CUSTOMERS C
+CROSS JOIN PRODUCTS P;
+
+SELECT E.EMPLOYEE_NAME, S.SHIPPER_NAME
+FROM EMPLOYEES E
+CROSS JOIN SHIPPERS S;
+
+SELECT C.CATEGORY_NAME, S.SUPPLIER_NAME
+FROM CATEGORIES C
+CROSS JOIN SUPPLIERS S;
+
+SELECT C.CUSTOMER_NAME, E.EMPLOYEE_NAME
+FROM CUSTOMERS C
+CROSS JOIN EMPLOYEES E;
+
+SELECT P.PRODUCT_NAME, E.EMPLOYEE_NAME
+FROM PRODUCTS P
+CROSS JOIN EMPLOYEES E;
+
+SELECT O.ORDER_ID, S.SHIPPER_NAME
+FROM ORDERS O
+CROSS JOIN SHIPPERS S;
+
+SELECT C.CATEGORY_NAME, CU.CUSTOMER_NAME
+FROM CATEGORIES C
+CROSS JOIN CUSTOMERS CU;
+
+SELECT S.SUPPLIER_NAME, E.EMPLOYEE_NAME
+FROM SUPPLIERS S
+CROSS JOIN EMPLOYEES E;
+
+SELECT DISTINCT COUNTRY, PRODUCT_NAME
+FROM CUSTOMERS
+CROSS JOIN PRODUCTS;
+
+SELECT DISTINCT CITY, EMPLOYEE_NAME
+FROM CUSTOMERS
+CROSS JOIN EMPLOYEES;
+
+SELF JOIN (15 Questions)
+1.Find employees who report to the same manager.
+2.Display each employee's name along with their manager's name.
+3.Find employees who live in the same city.
+4.Find customers who are from the same country.
+5.Find products that belong to the same category.
+6.List employees who were born in the same year.
+7.Identify customers located in the same city.
+8.Find orders that were placed on the same exact date.
+9.List employees who were hired in the same year.
+10.Find products that have the exact same price.
+11.Find employees who hold the same job title.
+12.Identify customers who share the same postal code.
+13.Find products that come from the same supplier.
+14.Find orders that used the same shipping company.
+15.List all employees who share the same manager.
+
+🔹 SELF JOIN (15)
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME AS MANAGER
+FROM EMPLOYEES A
+JOIN EMPLOYEES B ON A.MANAGER_ID = B.EMPLOYEE_ID;
+
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME AS MANAGER
+FROM EMPLOYEES A
+LEFT JOIN EMPLOYEES B ON A.MANAGER_ID = B.EMPLOYEE_ID;
+
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME
+FROM EMPLOYEES A, EMPLOYEES B
+WHERE A.CITY = B.CITY AND A.EMPLOYEE_ID <> B.EMPLOYEE_ID;
+
+SELECT A.CUSTOMER_NAME, B.CUSTOMER_NAME
+FROM CUSTOMERS A, CUSTOMERS B
+WHERE A.COUNTRY = B.COUNTRY AND A.CUSTOMER_ID <> B.CUSTOMER_ID;
+
+SELECT A.PRODUCT_NAME, B.PRODUCT_NAME
+FROM PRODUCTS A, PRODUCTS B
+WHERE A.CATEGORY_ID = B.CATEGORY_ID AND A.PRODUCT_ID <> B.PRODUCT_ID;
+
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME
+FROM EMPLOYEES A, EMPLOYEES B
+WHERE YEAR(A.BIRTHDATE) = YEAR(B.BIRTHDATE)
+AND A.EMPLOYEE_ID <> B.EMPLOYEE_ID;
+
+SELECT A.CUSTOMER_NAME, B.CUSTOMER_NAME
+FROM CUSTOMERS A, CUSTOMERS B
+WHERE A.CITY = B.CITY AND A.CUSTOMER_ID <> B.CUSTOMER_ID;
+
+SELECT A.ORDER_ID, B.ORDER_ID
+FROM ORDERS A, ORDERS B
+WHERE A.ORDER_DATE = B.ORDER_DATE
+AND A.ORDER_ID <> B.ORDER_ID;
+
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME
+FROM EMPLOYEES A, EMPLOYEES B
+WHERE YEAR(A.HIRE_DATE) = YEAR(B.HIRE_DATE)
+AND A.EMPLOYEE_ID <> B.EMPLOYEE_ID;
+
+SELECT A.PRODUCT_NAME, B.PRODUCT_NAME
+FROM PRODUCTS A, PRODUCTS B
+WHERE A.PRICE = B.PRICE
+AND A.PRODUCT_ID <> B.PRODUCT_ID;
+
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME
+FROM EMPLOYEES A, EMPLOYEES B
+WHERE A.JOB_TITLE = B.JOB_TITLE
+AND A.EMPLOYEE_ID <> B.EMPLOYEE_ID;
+
+SELECT A.CUSTOMER_NAME, B.CUSTOMER_NAME
+FROM CUSTOMERS A, CUSTOMERS B
+WHERE A.POSTAL_CODE = B.POSTAL_CODE
+AND A.CUSTOMER_ID <> B.CUSTOMER_ID;
+
+SELECT A.PRODUCT_NAME, B.PRODUCT_NAME
+FROM PRODUCTS A, PRODUCTS B
+WHERE A.SUPPLIER_ID = B.SUPPLIER_ID
+AND A.PRODUCT_ID <> B.PRODUCT_ID;
+
+SELECT A.ORDER_ID, B.ORDER_ID
+FROM ORDERS A, ORDERS B
+WHERE A.SHIPPER_ID = B.SHIPPER_ID
+AND A.ORDER_ID <> B.ORDER_ID;
+
+SELECT A.EMPLOYEE_NAME, B.EMPLOYEE_NAME
+FROM EMPLOYEES A
+JOIN EMPLOYEES B ON A.MANAGER_ID = B.MANAGER_ID
+WHERE A.EMPLOYEE_ID <> B.EMPLOYEE_ID;
